@@ -182,8 +182,8 @@ importers:
         specifier: ^21.2.4
         version: 21.2.4
       cz-conventional-changelog:
-        specifier: ^4.0.0
-        version: 4.0.0(@types/node@26.6.6)(typescript@7.0.2)
+        specifier: ^5.0.0
+        version: 5.0.0(@types/node@26.6.6)(typescript@7.0.2)
       husky:
         specifier: ^9.1.7
         version: 9.1.7
@@ -4174,9 +4174,9 @@ packages:
     resolution: {integrity: sha512-U466fIzU5U22eES5lTNiNbZ+d8dfcHcssH4o7QsdWaCcRs/feIPCxKYSWkYBNs5mny7MvEfwpTLWjvbm94hecw==}
     engines: {node: '>= 10'}
 
-  cz-conventional-changelog@4.0.0:
-    resolution: {integrity: sha512-On8RMz+Lh8EtVo/PQO2KW4EJLHpQW9+Uj3rj4ePNj/HOgC0dpNBc8BW5e1Vr6fBwEDfrcr0WPryQNaqwKQJksw==}
-    engines: {node: '>= 22.13'}
+  cz-conventional-changelog@5.0.0:
+    resolution: {integrity: sha512-fYP/4svORnN+KGYpnANvlc+BQk0esXrrrgASdmuKjNs7zE8mHPW+i/i5L+IVf/AAhW5JW9hpHGEbz2t/Dcoplg==}
+    engines: {node: ^22.23.5 || ^24.22.3 || >=26.13.1}
 
   data-urls@7.0.0:
     resolution: {integrity: sha512-23XHcCF+coGYevirZceTVD7NdJOqVn+49IHyxgszm+JIiHLoB2TkmPtsYkNWT1pvRSGkc35L6NHs0yHkN2SumA==}
@@ -11136,7 +11136,7 @@ snapshots:
     transitivePeerDependencies:
       - typescript
 
-  cz-conventional-changelog@4.0.0(@types/node@26.6.6)(typescript@7.0.2):
+  cz-conventional-changelog@5.0.0(@types/node@26.6.6)(typescript@7.0.2):
     dependencies:
       commitizen: 4.3.2(@types/node@26.6.6)(typescript@7.0.2)
       conventional-commit-types: 3.0.0
