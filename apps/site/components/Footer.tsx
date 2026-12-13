@@ -33,7 +33,7 @@ const Footer: React.FunctionComponent<Props> = ({ active, contactInfo }) => {
                 setEmail("");
                 document
                   .querySelector("#emailErrorText")
-                  .classList.remove("d-none");
+                  ?.classList.remove("d-none");
                 setDisabled(false);
                 break;
               }
@@ -42,7 +42,7 @@ const Footer: React.FunctionComponent<Props> = ({ active, contactInfo }) => {
                 setEmail("");
                 document
                   .querySelector("#confirmationText")
-                  .classList.remove("d-none");
+                  ?.classList.remove("d-none");
                 setDisabled(false);
                 break;
               }
@@ -58,7 +58,7 @@ const Footer: React.FunctionComponent<Props> = ({ active, contactInfo }) => {
       // Clear input field
       setEmail("");
       // Display error message and contactInform to try again
-      document.querySelector("#serverErrorText").classList.remove("d-none");
+      document.querySelector("#serverErrorText")?.classList.remove("d-none");
       setDisabled(false);
     }
   };
@@ -79,10 +79,10 @@ const Footer: React.FunctionComponent<Props> = ({ active, contactInfo }) => {
           <p className="fs-5">Contact Us</p>
           <ul className="list-unstyled fw-light">
             <li className="py-2" style={{ width: "12rem" }}>
-              {contactInfo.fullAddress}
+              {contactInfo?.fullAddress}
             </li>
-            <li className="py-2">{contactInfo.phoneNumber}</li>
-            <li className="py-2">{contactInfo.email}</li>
+            <li className="py-2">{contactInfo?.phoneNumber}</li>
+            <li className="py-2">{contactInfo?.email}</li>
           </ul>
         </div>
         <div className="d-flex flex-column justify-content-evenly">

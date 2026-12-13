@@ -22,7 +22,7 @@ const NavDropdown: React.FC<Props> = ({ links, active }) => (
       className="dropdown-menu bg-light text-decoration-none border-0"
       aria-labelledby="navbarDropdown"
     >
-      {links.sublinks.map((sublink, index) => (
+      {links.sublinks?.map((sublink, index) => (
         <li key={index}>
           <NavLink
             title={sublink.name || ""}

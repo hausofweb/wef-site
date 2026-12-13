@@ -34,7 +34,7 @@ const DonateComplete: NextPage<Props> = ({ contactInfo }) => {
                 setEmail("");
                 document
                   .querySelector("#emailErrorText")
-                  .classList.remove("d-none");
+                  ?.classList.remove("d-none");
                 setDisabled(false);
                 break;
               }
@@ -43,7 +43,7 @@ const DonateComplete: NextPage<Props> = ({ contactInfo }) => {
                 setEmail("");
                 document
                   .querySelector("#confirmationText")
-                  .classList.remove("d-none");
+                  ?.classList.remove("d-none");
                 setDisabled(false);
                 break;
               }
@@ -59,7 +59,7 @@ const DonateComplete: NextPage<Props> = ({ contactInfo }) => {
       // Clear input field
       setEmail("");
       // Display error message and contactInform to try again
-      document.querySelector("#serverErrorText").classList.remove("d-none");
+      document.querySelector("#serverErrorText")?.classList.remove("d-none");
       setDisabled(false);
     }
   };
