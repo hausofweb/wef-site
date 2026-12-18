@@ -13,4 +13,5 @@ init({
   replaysOnErrorSampleRate: 1,
   replaysSessionSampleRate: 0.1,
   tracesSampleRate: 1,
+  tunnel: true,
 });
