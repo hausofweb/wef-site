@@ -18,6 +18,17 @@ if (process.env.SENTRY_COMMIT_SHA) {
   };
 }
 
+// No release is created outside production, but @sentry/nextjs drops the
+// release options when the release has no name, and on Vercel the plugin then
+// creates a deploy for the missing release ("Failed to create deploy: 404").
+// An empty fallback name keeps these options, and every release step is off.
+if (!isProduction) {
+  release.deploy = false;
+  release.finalize = false;
+  release.name = process.env.SENTRY_RELEASE ?? "";
+  release.setCommits = false;
+}
+
 const nextConfig: NextConfig = {
   images: {
     remotePatterns: [{ hostname: "cdn.sanity.io", protocol: "https" }],
@@ -30,7 +41,8 @@ export default withSentryConfig(nextConfig, {
   release,
   silent: !process.env.CI,
   sourcemaps: {
-    disable: !isProduction,
+    injectDebugIds: isProduction,
+    upload: isProduction,
   },
   widenClientFileUpload: true,
 });
