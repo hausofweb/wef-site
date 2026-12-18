@@ -60,7 +60,7 @@ const ContactUs: NextPage<Props> = ({ contactInfo }) => {
         } else {
           document
             .querySelector("#errorMsg")
-            .classList.remove("visually-hidden");
+            ?.classList.remove("visually-hidden");
           setDisabled(false);
         }
       });
