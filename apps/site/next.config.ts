@@ -9,6 +9,12 @@ const release: SentryBuildOptions["release"] = {
   name: process.env.SENTRY_RELEASE,
 };
 
+// On Vercel the Sentry plugin creates a deploy by default; previews create no
+// release, so that deploy would 404.
+if (!isProduction) {
+  release.deploy = false;
+}
+
 // `vercel deploy` builds remotely without a .git dir, so the deploying
 // workflow passes the commit SHA explicitly.
 if (process.env.SENTRY_COMMIT_SHA) {
@@ -30,7 +36,8 @@ export default withSentryConfig(nextConfig, {
   release,
   silent: !process.env.CI,
   sourcemaps: {
-    disable: !isProduction,
+    injectDebugIds: isProduction,
+    upload: isProduction,
   },
   widenClientFileUpload: true,
 });
