@@ -32,6 +32,5 @@ export default withSentryConfig(nextConfig, {
   sourcemaps: {
     disable: !isProduction,
   },
-  tunnelRoute: true,
   widenClientFileUpload: true,
 });
