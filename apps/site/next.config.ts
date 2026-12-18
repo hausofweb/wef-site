@@ -9,12 +9,6 @@ const release: SentryBuildOptions["release"] = {
   name: process.env.SENTRY_RELEASE,
 };
 
-// On Vercel the Sentry plugin creates a deploy by default; previews create no
-// release, so that deploy would 404.
-if (!isProduction) {
-  release.deploy = false;
-}
-
 // `vercel deploy` builds remotely without a .git dir, so the deploying
 // workflow passes the commit SHA explicitly.
 if (process.env.SENTRY_COMMIT_SHA) {
@@ -22,6 +16,17 @@ if (process.env.SENTRY_COMMIT_SHA) {
     commit: process.env.SENTRY_COMMIT_SHA,
     repo: "hausofweb/wef-site",
   };
+}
+
+// No release is created outside production, but @sentry/nextjs drops the
+// release options when the release has no name, and on Vercel the plugin then
+// creates a deploy for the missing release ("Failed to create deploy: 404").
+// An empty fallback name keeps these options, and every release step is off.
+if (!isProduction) {
+  release.deploy = false;
+  release.finalize = false;
+  release.name = process.env.SENTRY_RELEASE ?? "";
+  release.setCommits = false;
 }
 
 const nextConfig: NextConfig = {
