@@ -10,6 +10,7 @@ if (!GITHUB_REPOSITORY) {
 
 const [owner, repo] = GITHUB_REPOSITORY.split("/");
 
+// oxlint-disable-next-line sonarjs/no-os-command-from-path -- GitHub Actions script; git comes from the runner image's PATH
 const log = execFileSync("git", [
   "log",
   "--pretty=format:%H%x01%s",
