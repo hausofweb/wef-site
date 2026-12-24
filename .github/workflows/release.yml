@@ -8,6 +8,12 @@ on:
 permissions:
   contents: read
 
+# Queued, never cancelled: two overlapping production releases could
+# otherwise deploy out of order.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   release:
     name: Publish
@@ -107,3 +113,4 @@ jobs:
     with:
       vercel-project-id: ${{ vars.VERCEL_PROJECT_ID_CMS }}
       prod: true
+      sentry-release: ${{ needs.release.outputs.tag }}
