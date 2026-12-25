@@ -11,7 +11,7 @@ interface Props {
 }
 
 const News: NextPage<Props> = ({ contactInfo }) => (
-  <div className="vh-100 d-flex flex-column">
+  <div className="flex h-screen flex-col">
     <Head>
       <title>News - World Eye Foundation</title>
       <meta name="description" content="News - World Eye Foundation" />
@@ -20,9 +20,9 @@ const News: NextPage<Props> = ({ contactInfo }) => (
 
     <NavBar contactInfo={contactInfo} active="/news" />
 
-    <div className="display-4 py-3 text-center">News</div>
+    <div className="display-4 py-4 text-center font-light">News</div>
 
-    <div className="display-4 text-center">
+    <div className="display-4 text-center font-light">
       Please check back later for a news update.
     </div>
 

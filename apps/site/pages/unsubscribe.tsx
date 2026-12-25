@@ -11,7 +11,7 @@ interface Props {
 }
 
 const Unsubscribe: NextPage<Props> = ({ contactInfo }) => (
-  <div className="vh-100 d-flex flex-column">
+  <div className="flex h-screen flex-col">
     <Head>
       <title>Unsubscribe from Newsletter - World Eye Foundation</title>
       <meta name="description" content="Unsubscribe - World Eye Foundation" />

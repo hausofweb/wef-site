@@ -4,7 +4,7 @@ import { useState } from "react";
 
 import type { ContactInfo } from "../types";
 
-import styles from "../../styles/components/Footer.module.scss";
+const footerLink = "transition-colors hover:text-primary hover:underline";
 
 interface Props {
   active: string;
@@ -33,7 +33,7 @@ const Footer: React.FunctionComponent<Props> = ({ active, contactInfo }) => {
                 setEmail("");
                 document
                   .querySelector("#emailErrorText")
-                  ?.classList.remove("d-none");
+                  ?.classList.remove("hidden");
                 setDisabled(false);
                 break;
               }
@@ -42,7 +42,7 @@ const Footer: React.FunctionComponent<Props> = ({ active, contactInfo }) => {
                 setEmail("");
                 document
                   .querySelector("#confirmationText")
-                  ?.classList.remove("d-none");
+                  ?.classList.remove("hidden");
                 setDisabled(false);
                 break;
               }
@@ -58,7 +58,7 @@ const Footer: React.FunctionComponent<Props> = ({ active, contactInfo }) => {
       // Clear input field
       setEmail("");
       // Display error message and contactInform to try again
-      document.querySelector("#serverErrorText")?.classList.remove("d-none");
+      document.querySelector("#serverErrorText")?.classList.remove("hidden");
       setDisabled(false);
     }
   };
@@ -71,13 +71,13 @@ const Footer: React.FunctionComponent<Props> = ({ active, contactInfo }) => {
 
   return (
     <footer className="bg-dark mt-auto">
-      <div className="d-flex flex-column flex-md-row align-items-center align-items-md-start justify-content-evenly text-light flex-wrap p-4">
-        <p className="fs-1 flex-shrink-0 text-center">
+      <div className="text-light flex flex-col flex-wrap items-center justify-evenly p-6 md:flex-row md:items-start">
+        <p className="text-fs-1 shrink-0 text-center">
           World Eye <br /> Foundation
         </p>
-        <div className="d-flex flex-column justify-content-evenly">
-          <p className="fs-5">Contact Us</p>
-          <ul className="list-unstyled fw-light">
+        <div className="flex flex-col justify-evenly">
+          <p className="text-[1.25rem]">Contact Us</p>
+          <ul className="list-none pl-0 font-extralight">
             <li className="py-2" style={{ width: "12rem" }}>
               {contactInfo?.fullAddress}
             </li>
@@ -85,44 +85,37 @@ const Footer: React.FunctionComponent<Props> = ({ active, contactInfo }) => {
             <li className="py-2">{contactInfo?.email}</li>
           </ul>
         </div>
-        <div className="d-flex flex-column justify-content-evenly">
-          <p className="fs-5">Important Links</p>
-          <ul className="list-unstyled fw-light">
+        <div className="flex flex-col justify-evenly">
+          <p className="text-[1.25rem]">Important Links</p>
+          <ul className="list-none pl-0 font-extralight">
             <Link
               href="/about-us/history"
               passHref
-              className="text-reset text-decoration-none"
+              className="text-inherit no-underline"
             >
               <li
-                className={`footer-link py-2 ${
-                  active == "about" ? "active" : null
+                className={`${footerLink} py-2 ${
+                  active == "about" ? "text-primary" : ""
                 }`}
                 id="about-us"
               >
                 About Us
               </li>
             </Link>
-            <Link
-              href="/volunteering"
-              className="text-reset text-decoration-none"
-            >
+            <Link href="/volunteering" className="text-inherit no-underline">
               <li
-                className={`footer-link py-2 ${
-                  active == "volunteering" ? "active" : null
+                className={`${footerLink} py-2 ${
+                  active == "volunteering" ? "text-primary" : ""
                 }`}
                 id="get-involved"
               >
                 Get Involved
               </li>
             </Link>
-            <Link
-              href="/donate"
-              passHref
-              className="text-reset text-decoration-none"
-            >
+            <Link href="/donate" passHref className="text-inherit no-underline">
               <li
-                className={`footer-link py-2 ${
-                  active == "donate" ? "active" : null
+                className={`${footerLink} py-2 ${
+                  active == "donate" ? "text-primary" : ""
                 }`}
                 id="donate"
               >
@@ -132,11 +125,11 @@ const Footer: React.FunctionComponent<Props> = ({ active, contactInfo }) => {
             <Link
               href="/about-us/contact-us"
               passHref
-              className="text-reset text-decoration-none"
+              className="text-inherit no-underline"
             >
               <li
-                className={`footer-link py-2 ${
-                  active == "contact" ? "active" : null
+                className={`${footerLink} py-2 ${
+                  active == "contact" ? "text-primary" : ""
                 }`}
                 id="contact-us"
               >
@@ -145,26 +138,26 @@ const Footer: React.FunctionComponent<Props> = ({ active, contactInfo }) => {
             </Link>
           </ul>
         </div>
-        <div className="d-flex flex-column justify-content-evenly">
-          <div className="fs-5 pb-2">Newsletter</div>
-          <div className="fw-light pb-3">
+        <div className="flex flex-col justify-evenly">
+          <div className="pb-2 text-[1.25rem]">Newsletter</div>
+          <div className="pb-4 font-extralight">
             Sign up for updates of our upcoming projects
             <div
-              className="fw-normal text-primary d-none pt-2 text-center"
+              className="text-primary hidden pt-2 text-center font-normal"
               id="confirmationText"
             >
               Sign up complete!
               <br /> Check your email to confirm sign up.
             </div>
             <div
-              className="fw-normal text-warning d-none pt-2 text-center"
+              className="text-warning hidden pt-2 text-center font-normal"
               id="serverErrorText"
             >
               There was an error with the sign up! <br />
               Please refresh the page and try again.
             </div>
             <div
-              className="fw-normal text-warning d-none pt-2 text-center"
+              className="text-warning hidden pt-2 text-center font-normal"
               id="emailErrorText"
             >
               You&apos;re already a member! <br />
@@ -175,7 +168,7 @@ const Footer: React.FunctionComponent<Props> = ({ active, contactInfo }) => {
             <div className="input-group">
               <input
                 type="email"
-                className="form-control col-6"
+                className="form-control"
                 name="emailAddress"
                 id="emailInput"
                 placeholder="Email address"
@@ -184,7 +177,7 @@ const Footer: React.FunctionComponent<Props> = ({ active, contactInfo }) => {
                 onChange={onChangeHandler}
               />
               <button
-                className="btn btn-primary"
+                className="btn-primary"
                 type="submit"
                 onClick={onClickHandler}
                 disabled={disabled}

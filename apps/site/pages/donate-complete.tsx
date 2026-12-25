@@ -34,7 +34,7 @@ const DonateComplete: NextPage<Props> = ({ contactInfo }) => {
                 setEmail("");
                 document
                   .querySelector("#emailErrorText")
-                  ?.classList.remove("d-none");
+                  ?.classList.remove("hidden");
                 setDisabled(false);
                 break;
               }
@@ -43,7 +43,7 @@ const DonateComplete: NextPage<Props> = ({ contactInfo }) => {
                 setEmail("");
                 document
                   .querySelector("#confirmationText")
-                  ?.classList.remove("d-none");
+                  ?.classList.remove("hidden");
                 setDisabled(false);
                 break;
               }
@@ -59,7 +59,7 @@ const DonateComplete: NextPage<Props> = ({ contactInfo }) => {
       // Clear input field
       setEmail("");
       // Display error message and contactInform to try again
-      document.querySelector("#serverErrorText")?.classList.remove("d-none");
+      document.querySelector("#serverErrorText")?.classList.remove("hidden");
       setDisabled(false);
     }
   };
@@ -71,7 +71,7 @@ const DonateComplete: NextPage<Props> = ({ contactInfo }) => {
   };
 
   return (
-    <div className="vh-100 d-flex flex-column">
+    <div className="flex h-screen flex-col">
       <Head>
         <title>Thank you! - World Eye Foundation</title>
         <meta charSet="utf-8" />
@@ -82,29 +82,29 @@ const DonateComplete: NextPage<Props> = ({ contactInfo }) => {
         />
       </Head>
       <NavBar contactInfo={contactInfo} active="" />
-      <div className="d-flex flex-column justify-content-center container h-50 w-50 py-3">
+      <div className="page-container flex h-1/2 w-1/2 flex-col justify-center py-4">
         <h1 className="text-center">Thank you for your donation!</h1>
-        <p className="pt-3 text-center">
+        <p className="pt-4 text-center">
           We are extremely thankful for your support. Sign up below to receive
           updates regarding our progress. Thank you again!
         </p>
         <form>
           <div
-            className="fw-normal text-primary d-none pt-2 text-center"
+            className="text-primary hidden pt-2 text-center font-normal"
             id="confirmationText"
           >
             Sign up complete!
             <br /> Check your email to confirm sign up.
           </div>
           <div
-            className="fw-normal text-warning d-none pt-2 text-center"
+            className="text-warning hidden pt-2 text-center font-normal"
             id="serverErrorText"
           >
             There was an error with the sign up! <br />
             Please refresh the page and try again.
           </div>
           <div
-            className="fw-normal text-warning d-none pt-2 text-center"
+            className="text-warning hidden pt-2 text-center font-normal"
             id="emailErrorText"
           >
             You&apos;re already a member! <br />
@@ -113,7 +113,7 @@ const DonateComplete: NextPage<Props> = ({ contactInfo }) => {
           <div className="input-group">
             <input
               type="email"
-              className="form-control col-6"
+              className="form-control"
               name="emailAddress"
               id="emailInput"
               placeholder="Email address"
@@ -122,7 +122,7 @@ const DonateComplete: NextPage<Props> = ({ contactInfo }) => {
               onChange={onChangeHandler}
             />
             <button
-              className="btn btn-primary"
+              className="btn-primary"
               type="submit"
               onClick={onClickHandler}
               disabled={disabled}

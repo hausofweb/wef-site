@@ -58,30 +58,28 @@ const ContactUs: NextPage<Props> = ({ contactInfo }) => {
         if (res.status === 200) {
           router.push("/form-submitted");
         } else {
-          document
-            .querySelector("#errorMsg")
-            ?.classList.remove("visually-hidden");
+          document.querySelector("#errorMsg")?.classList.remove("sr-only");
           setDisabled(false);
         }
       });
   };
 
   return (
-    <div className="vh-100 d-flex flex-column">
+    <div className="flex h-screen flex-col">
       <Head>
         <title>Partners - World Eye Foundation</title>
         <meta name="description" content="Partners - World Eye Foundation" />
         <link rel="icon" href="/wef_icon.png" />
       </Head>
       <NavBar active="/about-us/contact-us" contactInfo={contactInfo} />
-      <h1 className="pt-3 text-center">Contact Us</h1>
+      <h1 className="pt-4 text-center">Contact Us</h1>
       <form
-        className="col-md-8 col-lg-6 col-xl-4 col-10 container pb-3"
+        className="page-container w-10/12 flex-none pb-4 md:w-8/12 lg:w-6/12 xl:w-4/12"
         id="contactForm"
         onSubmit={onSubmitHandler}
       >
-        <div className="mb-3">
-          <label htmlFor="name" className="form-label">
+        <div className="mb-4">
+          <label htmlFor="name" className="mb-2">
             Name
           </label>
           <input
@@ -94,8 +92,8 @@ const ContactUs: NextPage<Props> = ({ contactInfo }) => {
             onChange={onChangeHandler}
           />
         </div>
-        <div className="mb-3">
-          <label htmlFor="email" className="form-label">
+        <div className="mb-4">
+          <label htmlFor="email" className="mb-2">
             Email
           </label>
           <input
@@ -108,12 +106,12 @@ const ContactUs: NextPage<Props> = ({ contactInfo }) => {
             required
             onChange={onChangeHandler}
           />
-          <div id="emailHelp" className="form-text">
+          <div id="emailHelp" className="text-muted mt-1 text-[0.875em]">
             We&apos;ll never share your email with anyone else.
           </div>
         </div>
-        <div className="mb-3">
-          <label htmlFor="message" className="form-label">
+        <div className="mb-4">
+          <label htmlFor="message" className="mb-2">
             Message
           </label>
           <textarea
@@ -128,13 +126,13 @@ const ContactUs: NextPage<Props> = ({ contactInfo }) => {
         </div>
         <button
           type="submit"
-          className="btn btn-primary text-white"
+          className="btn-primary text-white"
           disabled={disabled}
         >
           Submit
         </button>
         <h3
-          className="text-warning fst-italic visually-hidden py-2 text-center"
+          className="text-warning sr-only py-2 text-center italic"
           id="errorMsg"
         >
           Apologies, there was an error with the submission.

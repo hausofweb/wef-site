@@ -1,10 +1,11 @@
 import Link from "next/link";
+import { useState } from "react";
 
 import type { ContactInfo } from "../types";
 import NavDropdown from "./NavDropdown";
 import NavLink from "./NavLink";
 
-import styles from "/styles/components/NavBar.module.scss";
+const togglerLine = "my-[5px] h-[3px] w-10 rounded-[10px] bg-primary";
 
 interface Props {
   active: string;
@@ -12,6 +13,8 @@ interface Props {
 }
 
 const NavBar: React.FunctionComponent<Props> = ({ active, contactInfo }) => {
+  const [menuOpen, setMenuOpen] = useState(false);
+
   const pages = [
     {
       link: "/",
@@ -78,24 +81,24 @@ const NavBar: React.FunctionComponent<Props> = ({ active, contactInfo }) => {
     <div className="bg-light">
       {/* Header bar to navbar */}
 
-      <div className="container-fluid d-lg-flex justify-content-between border-bottom align-items-center d-none fw-lighter py-3 text-black">
-        <div className="d-flex justify-content-evenly col-6">
+      <div className="border-rule mx-auto hidden w-full items-center justify-between border-b px-3 py-4 font-light text-black lg:flex">
+        <div className="flex w-1/2 flex-none justify-evenly">
           <a
             href={`tel:${contactInfo.phoneNumber || ""}`}
-            className="text-decoration-none text-black"
+            className="text-black no-underline"
           >
             {contactInfo.phoneNumber || "+44 000 000 0000"}
           </a>
           <span>|</span>
 
           <a
-            className="text-decoration-none text-black"
+            className="text-black no-underline"
             href={`mailto:${contactInfo.email}?subject=Touching Base with World Eye Foundation`}
           >
             {contactInfo.email || "test@email.com"}
           </a>
           <span>|</span>
-          <div className="d-flex justify-content-evenly">
+          <div className="flex justify-evenly">
             <a href="#" className="px-2">
               <i className="bi bi-facebook" />
             </a>
@@ -111,7 +114,7 @@ const NavBar: React.FunctionComponent<Props> = ({ active, contactInfo }) => {
           </div>
         </div>
         <div>
-          <a href="#emailInput" className="text-decoration-none text-black">
+          <a href="#emailInput" className="text-black no-underline">
             Subscribe Now
           </a>
         </div>
@@ -119,28 +122,30 @@ const NavBar: React.FunctionComponent<Props> = ({ active, contactInfo }) => {
 
       {/* MAIN NAVBAR */}
 
-      <nav className="navbar navbar-expand-lg navbar-light sticky-top shadow">
-        <div className="container-fluid">
-          <Link className="navbar-brand fw-bolder fs-2" href="/">
+      <nav className="shadow-bs sticky top-0 z-1020 flex flex-wrap items-center justify-between py-2 lg:flex-nowrap lg:justify-start">
+        <div className="mx-auto flex w-full flex-wrap items-center justify-between px-3 lg:flex-nowrap">
+          <Link
+            className="text-fs-2 mr-4 py-[0.3125rem] font-semibold whitespace-nowrap text-black no-underline"
+            href="/"
+          >
             World Eye Foundation
           </Link>
           <button
-            className="navbar-toggler border-0"
+            className="text-secondary rounded-md border-0 bg-transparent px-3 py-1 text-[1.25rem] leading-none transition-shadow focus:shadow-[0_0_0_0.25rem_currentColor] focus:outline-0 lg:hidden"
             type="button"
-            data-bs-toggle="collapse"
-            data-bs-target="#navbarNavAltMarkup"
             aria-controls="navbarNavAltMarkup"
-            aria-expanded="false"
+            aria-expanded={menuOpen}
             aria-label="Toggle navigation"
+            onClick={() => setMenuOpen(!menuOpen)}
           >
-            <div className="d-flex flex-column">
-              <span className={styles.tealTogglerLine} />
-              <span className={styles.tealTogglerLine} />
-              <span className={styles.tealTogglerLine} />
+            <div className="flex flex-col">
+              <span className={togglerLine} />
+              <span className={togglerLine} />
+              <span className={togglerLine} />
             </div>
           </button>
           <div
-            className="navbar-collapse justify-content-end text-secondary collapse"
+            className={`${menuOpen ? "block" : "hidden"} text-secondary grow basis-full items-center justify-end lg:flex lg:basis-auto`}
             id="navbarNavAltMarkup"
           >
             {/* Navbar links */}
@@ -163,9 +168,9 @@ const NavBar: React.FunctionComponent<Props> = ({ active, contactInfo }) => {
             <Link
               href="/donate"
               passHref
-              className="col-sm-2 col-md-2 col-3 ms-3 p-2"
+              className="ms-4 w-1/4 flex-none p-2 sm:w-1/6"
             >
-              <button className="btn btn-primary">Donate</button>
+              <button className="btn-primary">Donate</button>
             </Link>
           </div>
         </div>

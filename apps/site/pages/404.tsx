@@ -11,7 +11,7 @@ interface Props {
 }
 
 const Custom404: NextPage<Props> = ({ contactInfo }) => (
-  <div className="vh-100 d-flex flex-column">
+  <div className="flex h-screen flex-col">
     <Head>
       <title>Page Not Found</title>
       <meta
@@ -23,8 +23,8 @@ const Custom404: NextPage<Props> = ({ contactInfo }) => (
 
     <NavBar contactInfo={contactInfo} active="" />
 
-    <div className="py-5 text-center">
-      <h1 className="display-3">Sorry, this page was not found!</h1>
+    <div className="py-12 text-center">
+      <h1 className="display-3 font-light">Sorry, this page was not found!</h1>
       <h3>Navigate above to another page.</h3>
     </div>
 

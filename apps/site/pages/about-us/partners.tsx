@@ -16,7 +16,7 @@ interface Props {
 const partners: NextPage<Props> = ({ profiles, contactInfo }) => {
   if (profiles.length > 0) {
     return (
-      <div className="vh-100 d-flex flex-column">
+      <div className="flex h-screen flex-col">
         <Head>
           <title>Partners - World Eye Foundation</title>
           <meta name="description" content="Partners - World Eye Foundation" />
@@ -24,8 +24,8 @@ const partners: NextPage<Props> = ({ profiles, contactInfo }) => {
         </Head>
 
         <NavBar active="/about-us/partners" contactInfo={contactInfo} />
-        <h1 className="pt-3 text-center">Partners</h1>
-        <div className="d-flex justify-content-evenly flex-wrap">
+        <h1 className="pt-4 text-center">Partners</h1>
+        <div className="flex flex-wrap justify-evenly">
           {profiles.map((e, i) => (
             <BioCard Profile={e} key={i} />
           ))}
@@ -37,7 +37,7 @@ const partners: NextPage<Props> = ({ profiles, contactInfo }) => {
   }
 
   return (
-    <div className="vh-100 d-flex flex-column">
+    <div className="flex h-screen flex-col">
       <Head>
         <title>Partners - World Eye Foundation</title>
         <meta name="description" content="Partners - World Eye Foundation" />
@@ -45,8 +45,8 @@ const partners: NextPage<Props> = ({ profiles, contactInfo }) => {
       </Head>
 
       <NavBar active="/about-us/partners" contactInfo={contactInfo} />
-      <h1 className="pt-3 text-center">Partners</h1>
-      <div className="display-3 pt-5 text-center">
+      <h1 className="pt-4 text-center">Partners</h1>
+      <div className="display-3 pt-12 text-center font-light">
         Unfortunately, this page is currently getting updated. Please check back
         soon.
       </div>
