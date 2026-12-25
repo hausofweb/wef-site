@@ -4,24 +4,18 @@ interface Props {
   active: string;
   title: string;
   route: string;
-  classes?: string;
 }
 
 export const navLinkClasses =
-  "block py-2 px-4 no-underline transition-colors hover:text-inherit focus:text-inherit focus-visible:outline-0 focus-visible:shadow-focus";
+  "block rounded-md py-2 px-4 font-medium transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/25";
 
-const NavLink: React.FunctionComponent<Props> = ({
-  title,
-  route,
-  active,
-  classes = "",
-}) => {
+const NavLink: React.FunctionComponent<Props> = ({ title, route, active }) => {
   if (active === route) {
     return (
       <Link
         aria-current="page"
         href={route}
-        className={`${navLinkClasses} text-primary ${classes}`}
+        className={`${navLinkClasses} text-primary`}
       >
         {title}
       </Link>
@@ -29,10 +23,7 @@ const NavLink: React.FunctionComponent<Props> = ({
   }
 
   return (
-    <Link
-      href={route}
-      className={`${navLinkClasses} text-secondary ${classes}`}
-    >
+    <Link href={route} className={`${navLinkClasses} text-secondary`}>
       {title}
     </Link>
   );

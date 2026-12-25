@@ -21,9 +21,11 @@ const history: NextPage<Props> = ({ article, contactInfo }) => (
       <title>History - World Eye Foundation</title>
     </Head>
     <NavBar active="/about-us/history" contactInfo={contactInfo} />
-    <div className="page-container w-full">
-      <h1 className="pt-4 text-center">{article.title}</h1>
-      <p className="text-muted text-right">
+    <div className="mx-auto w-full max-w-4xl px-4 pb-12">
+      <h1 className="text-secondary pt-10 pb-2 text-center text-4xl font-bold tracking-tight md:text-5xl">
+        {article.title}
+      </h1>
+      <p className="text-ink/60 mb-8 text-center text-sm">
         Last updated: {new Date(article.updatedAt).toLocaleDateString()}
       </p>
       <PortableText

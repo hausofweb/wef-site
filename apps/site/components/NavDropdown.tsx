@@ -49,16 +49,20 @@ const NavDropdown: React.FC<Props> = ({ links, active }) => {
       <button
         ref={toggleRef}
         type="button"
-        className={`${navLinkClasses} text-secondary border-0 bg-transparent whitespace-nowrap after:ml-[0.255em] after:inline-block after:border-[0.3em] after:border-b-0 after:border-transparent after:border-t-current after:align-[0.255em] after:content-['']`}
+        className={`${navLinkClasses} text-secondary whitespace-nowrap`}
         aria-expanded={open}
         aria-controls={menuId}
         onClick={() => setOpen(!open)}
       >
         {links.name}
+        <i
+          className={`bi bi-chevron-down ml-1.5 inline-block text-xs transition-transform ${open ? "rotate-180" : ""}`}
+          aria-hidden="true"
+        />
       </button>
       <ul
         id={menuId}
-        className={`${open ? "block" : "hidden"} bg-light text-body absolute top-full left-0 z-1000 m-0 mt-0.5 min-w-40 list-none rounded-md border-0 bg-clip-padding px-0 py-2 text-left text-base`}
+        className={`${open ? "block" : "hidden"} min-w-48 py-1 pl-4 lg:absolute lg:top-full lg:left-0 lg:z-10 lg:mt-1 lg:rounded-lg lg:bg-white lg:py-2 lg:pl-0 lg:shadow-lg lg:ring-1 lg:ring-black/5`}
       >
         {links.sublinks?.map((sublink, index) => (
           <li key={index}>
@@ -66,7 +70,6 @@ const NavDropdown: React.FC<Props> = ({ links, active }) => {
               title={sublink.name || ""}
               route={sublink.link || ""}
               active={active}
-              classes="pl-2"
             />
           </li>
         ))}

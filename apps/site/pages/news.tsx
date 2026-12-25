@@ -20,9 +20,11 @@ const News: NextPage<Props> = ({ contactInfo }) => (
 
     <NavBar contactInfo={contactInfo} active="/news" />
 
-    <div className="display-4 py-4 text-center font-light">News</div>
+    <h1 className="text-secondary pt-10 pb-6 text-center text-4xl font-bold tracking-tight md:text-5xl">
+      News
+    </h1>
 
-    <div className="display-4 text-center font-light">
+    <div className="px-4 pb-12 text-center text-2xl font-light md:text-3xl">
       Please check back later for a news update.
     </div>
 

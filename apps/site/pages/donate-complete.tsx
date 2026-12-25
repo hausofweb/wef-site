@@ -82,9 +82,11 @@ const DonateComplete: NextPage<Props> = ({ contactInfo }) => {
         />
       </Head>
       <NavBar contactInfo={contactInfo} active="" />
-      <div className="page-container flex h-1/2 w-1/2 flex-col justify-center py-4">
-        <h1 className="text-center">Thank you for your donation!</h1>
-        <p className="pt-4 text-center">
+      <div className="mx-auto flex w-full max-w-xl flex-col justify-center px-4 py-12">
+        <h1 className="text-secondary text-center text-4xl font-bold tracking-tight md:text-5xl">
+          Thank you for your donation!
+        </h1>
+        <p className="pt-4 pb-6 text-center text-lg">
           We are extremely thankful for your support. Sign up below to receive
           updates regarding our progress. Thank you again!
         </p>
@@ -110,10 +112,10 @@ const DonateComplete: NextPage<Props> = ({ contactInfo }) => {
             You&apos;re already a member! <br />
             Enter a different email or unsubscribe and resubscribe.
           </div>
-          <div className="input-group">
+          <div className="flex">
             <input
               type="email"
-              className="form-control"
+              className="input min-w-0 flex-1 rounded-r-none"
               name="emailAddress"
               id="emailInput"
               placeholder="Email address"
@@ -122,8 +124,9 @@ const DonateComplete: NextPage<Props> = ({ contactInfo }) => {
               onChange={onChangeHandler}
             />
             <button
-              className="btn-primary"
+              className="btn-primary rounded-l-none px-4"
               type="submit"
+              aria-label="Subscribe"
               onClick={onClickHandler}
               disabled={disabled}
             >

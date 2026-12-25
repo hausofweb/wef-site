@@ -23,9 +23,11 @@ const Custom404: NextPage<Props> = ({ contactInfo }) => (
 
     <NavBar contactInfo={contactInfo} active="" />
 
-    <div className="py-12 text-center">
-      <h1 className="display-3 font-light">Sorry, this page was not found!</h1>
-      <h3>Navigate above to another page.</h3>
+    <div className="px-4 py-16 text-center">
+      <h1 className="text-secondary mb-4 text-4xl font-bold tracking-tight md:text-5xl">
+        Sorry, this page was not found!
+      </h1>
+      <h3 className="text-ink/75 text-xl">Navigate above to another page.</h3>
     </div>
 
     <Footer contactInfo={contactInfo} active="" />

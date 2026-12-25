@@ -31,7 +31,7 @@ const Donate: NextPage<Props> = ({ contactInfo }) => (
     <Script src="https://js.paystack.co/v1/inline.js" />
     <div className="flex h-screen flex-col">
       <NavBar active="/donate" contactInfo={contactInfo} />
-      <div className="flex h-3/4 flex-col justify-center self-center">
+      <div className="flex grow items-center justify-center px-4 py-12">
         <DonateBlock />
       </div>
       <Footer active="donate" contactInfo={contactInfo} />
