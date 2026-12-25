@@ -32,9 +32,9 @@ const targetBranch = GITHUB_REF_NAME;
 const isPrerelease = targetBranch === "beta";
 
 const github = await GitHub.create({
-  defaultBranch: targetBranch,
   owner,
   repo,
+  defaultBranch: targetBranch,
   token: GITHUB_TOKEN,
 });
 
