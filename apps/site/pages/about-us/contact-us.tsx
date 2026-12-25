@@ -72,19 +72,21 @@ const ContactUs: NextPage<Props> = ({ contactInfo }) => {
         <link rel="icon" href="/wef_icon.png" />
       </Head>
       <NavBar active="/about-us/contact-us" contactInfo={contactInfo} />
-      <h1 className="pt-4 text-center">Contact Us</h1>
+      <h1 className="text-secondary pt-10 pb-6 text-center text-4xl font-bold tracking-tight md:text-5xl">
+        Contact Us
+      </h1>
       <form
-        className="page-container w-10/12 flex-none pb-4 md:w-8/12 lg:w-6/12 xl:w-4/12"
+        className="mx-auto w-full max-w-lg flex-none px-4 pb-12"
         id="contactForm"
         onSubmit={onSubmitHandler}
       >
         <div className="mb-4">
-          <label htmlFor="name" className="mb-2">
+          <label htmlFor="name" className="mb-2 block font-medium">
             Name
           </label>
           <input
             type="text"
-            className="form-control"
+            className="input"
             id="name"
             name="Name"
             value={name}
@@ -93,12 +95,12 @@ const ContactUs: NextPage<Props> = ({ contactInfo }) => {
           />
         </div>
         <div className="mb-4">
-          <label htmlFor="email" className="mb-2">
+          <label htmlFor="email" className="mb-2 block font-medium">
             Email
           </label>
           <input
             type="email"
-            className="form-control"
+            className="input"
             id="email"
             aria-describedby="emailHelp"
             name="Email"
@@ -106,16 +108,16 @@ const ContactUs: NextPage<Props> = ({ contactInfo }) => {
             required
             onChange={onChangeHandler}
           />
-          <div id="emailHelp" className="text-muted mt-1 text-[0.875em]">
+          <div id="emailHelp" className="text-ink/70 mt-1 text-sm">
             We&apos;ll never share your email with anyone else.
           </div>
         </div>
         <div className="mb-4">
-          <label htmlFor="message" className="mb-2">
+          <label htmlFor="message" className="mb-2 block font-medium">
             Message
           </label>
           <textarea
-            className="form-control"
+            className="input"
             rows={3}
             id="message"
             name="Message"
@@ -124,15 +126,11 @@ const ContactUs: NextPage<Props> = ({ contactInfo }) => {
             onChange={onChangeHandler}
           />
         </div>
-        <button
-          type="submit"
-          className="btn-primary text-white"
-          disabled={disabled}
-        >
+        <button type="submit" className="btn-primary" disabled={disabled}>
           Submit
         </button>
         <h3
-          className="text-warning sr-only py-2 text-center italic"
+          className="sr-only py-2 text-center text-lg font-semibold text-red-700 italic"
           id="errorMsg"
         >
           Apologies, there was an error with the submission.

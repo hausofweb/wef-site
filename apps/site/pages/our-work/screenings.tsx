@@ -26,8 +26,10 @@ const Screenings: NextPage<Props> = ({ contactInfo, screenings }) => (
     {/* Change active link prop */}
     <NavBar contactInfo={contactInfo} active="/our-work/screenings" />
 
-    <div className="display-2 py-4 text-center font-light">Screenings</div>
-    <div className="page-container w-full">
+    <h1 className="text-secondary pt-10 pb-6 text-center text-4xl font-bold tracking-tight md:text-5xl">
+      Screenings
+    </h1>
+    <div className="mx-auto w-full max-w-6xl px-4 pb-12">
       {screenings.map((screening) => (
         <ScreeningCard screening={screening} key={screening.id} />
       ))}

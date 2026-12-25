@@ -22,15 +22,15 @@ const FormSubmitted: NextPage<Props> = ({ contactInfo }) => (
       <link rel="icon" href="/wef_icon.png" />
     </Head>
     <NavBar contactInfo={contactInfo} active="/form-submitted" />
-    <div className="page-container w-full py-12 text-center">
-      <h1>We will be in touch!</h1>
-      <h3>
+    <div className="mx-auto w-full max-w-3xl px-4 py-16 text-center">
+      <h1 className="text-secondary mb-4 text-4xl font-bold tracking-tight md:text-5xl">
+        We will be in touch!
+      </h1>
+      <h3 className="text-ink/75 mb-10 text-xl">
         We have received your submission, and will get back to you in due time.
       </h3>
-      <Link href="/">
-        <a>
-          <h3 className="py-12">Home</h3>
-        </a>
+      <Link href="/" className="btn-primary px-8">
+        Home
       </Link>
     </div>
     <Footer contactInfo={contactInfo} active="/form-submitted" />

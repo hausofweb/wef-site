@@ -22,21 +22,23 @@ const Gallery: NextPage<Props> = ({ contactInfo, gallery }) => (
 
     <NavBar contactInfo={contactInfo} active="/gallery" />
 
-    <div className="display-4 py-4 text-center font-light">Gallery</div>
+    <h1 className="text-secondary pt-10 pb-6 text-center text-4xl font-bold tracking-tight md:text-5xl">
+      Gallery
+    </h1>
 
-    <div className="page-container w-full">
-      <div className="-mx-3 flex flex-wrap">
+    <div className="mx-auto w-full max-w-6xl px-4 pb-12">
+      <div className="gap-4 sm:columns-2 lg:columns-3">
         {gallery.map((image) => (
           <div
             key={image.id}
-            className="max-w-full shrink-0 px-3"
-            style={{ width: "20em" }}
+            className="mb-4 break-inside-avoid overflow-hidden rounded-lg"
           >
             <Image
               width={image.width}
               height={image.height}
               src={image.url}
               alt={image.id}
+              layout="responsive"
             />
           </div>
         ))}

@@ -71,13 +71,13 @@ const Footer: React.FunctionComponent<Props> = ({ active, contactInfo }) => {
 
   return (
     <footer className="bg-dark mt-auto">
-      <div className="text-light flex flex-col flex-wrap items-center justify-evenly p-6 md:flex-row md:items-start">
-        <p className="text-fs-1 shrink-0 text-center">
+      <div className="text-light flex flex-col flex-wrap items-center justify-evenly gap-8 px-6 py-12 md:flex-row md:items-start">
+        <p className="shrink-0 text-center text-3xl leading-tight font-bold md:text-4xl">
           World Eye <br /> Foundation
         </p>
         <div className="flex flex-col justify-evenly">
-          <p className="text-[1.25rem]">Contact Us</p>
-          <ul className="list-none pl-0 font-extralight">
+          <p className="mb-2 text-xl font-semibold">Contact Us</p>
+          <ul className="font-extralight">
             <li className="py-2" style={{ width: "12rem" }}>
               {contactInfo?.fullAddress}
             </li>
@@ -86,8 +86,8 @@ const Footer: React.FunctionComponent<Props> = ({ active, contactInfo }) => {
           </ul>
         </div>
         <div className="flex flex-col justify-evenly">
-          <p className="text-[1.25rem]">Important Links</p>
-          <ul className="list-none pl-0 font-extralight">
+          <p className="mb-2 text-xl font-semibold">Important Links</p>
+          <ul className="font-extralight">
             <Link
               href="/about-us/history"
               passHref
@@ -139,7 +139,7 @@ const Footer: React.FunctionComponent<Props> = ({ active, contactInfo }) => {
           </ul>
         </div>
         <div className="flex flex-col justify-evenly">
-          <div className="pb-2 text-[1.25rem]">Newsletter</div>
+          <div className="pb-2 text-xl font-semibold">Newsletter</div>
           <div className="pb-4 font-extralight">
             Sign up for updates of our upcoming projects
             <div
@@ -165,10 +165,10 @@ const Footer: React.FunctionComponent<Props> = ({ active, contactInfo }) => {
             </div>
           </div>
           <form>
-            <div className="input-group">
+            <div className="flex">
               <input
                 type="email"
-                className="form-control"
+                className="input min-w-0 flex-1 rounded-r-none"
                 name="emailAddress"
                 id="emailInput"
                 placeholder="Email address"
@@ -177,8 +177,9 @@ const Footer: React.FunctionComponent<Props> = ({ active, contactInfo }) => {
                 onChange={onChangeHandler}
               />
               <button
-                className="btn-primary"
+                className="btn-primary rounded-l-none px-4"
                 type="submit"
+                aria-label="Subscribe"
                 onClick={onClickHandler}
                 disabled={disabled}
               >

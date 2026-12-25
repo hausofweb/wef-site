@@ -24,8 +24,10 @@ const ourTeam: NextPage<Props> = ({ profiles, contactInfo }) => {
           <link rel="icon" href="/wef_icon.png" />
         </Head>
         <NavBar active="/about-us/our-team" contactInfo={contactInfo} />
-        <h1 className="pt-4 text-center">Our Team</h1>
-        <div className="display-3 pt-12 text-center font-light">
+        <h1 className="text-secondary pt-10 pb-6 text-center text-4xl font-bold tracking-tight md:text-5xl">
+          Our Team
+        </h1>
+        <div className="px-4 pt-6 text-center text-2xl font-light md:text-3xl">
           Unfortunately, this page is currently getting updated. Please check
           back soon.
         </div>
@@ -45,10 +47,12 @@ const ourTeam: NextPage<Props> = ({ profiles, contactInfo }) => {
 
       <NavBar active="/about-us/our-team" contactInfo={contactInfo} />
 
-      <div className="flex flex-col items-center py-4">
-        <h1 className="pt-4 text-center">Our Team</h1>
+      <div className="flex flex-col items-center pb-12">
+        <h1 className="text-secondary pt-10 pb-6 text-center text-4xl font-bold tracking-tight md:text-5xl">
+          Our Team
+        </h1>
 
-        <div className="flex w-3/4 flex-wrap justify-evenly">
+        <div className="flex w-full max-w-5xl flex-wrap justify-evenly px-4">
           {profiles.map((e, i) => (
             <BioCard Profile={e} key={i} />
           ))}

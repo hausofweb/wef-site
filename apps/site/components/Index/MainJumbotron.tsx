@@ -15,7 +15,7 @@ const MainJumbotron: React.FC<Props> = ({ contactInfo }) => {
   }
 
   return (
-    <div className="shadow-bs relative mx-auto my-4 w-10/12 flex-none rounded-md px-3 pb-4 lg:w-full">
+    <div className="relative mx-auto my-6 w-11/12 flex-none rounded-xl px-4 py-10 shadow-lg lg:my-4 lg:w-full lg:py-0">
       <div className="hidden lg:block">
         <Image
           src="/h1_hero.png"
@@ -25,22 +25,20 @@ const MainJumbotron: React.FC<Props> = ({ contactInfo }) => {
         />
       </div>
       <div className="flex flex-col items-center lg:absolute lg:top-1/2 lg:left-[35%] lg:block lg:-translate-x-1/2 lg:-translate-y-1/2">
-        <h1 className="display-2 text-secondary text-center font-semibold lg:text-left">
+        <h1 className="text-secondary mb-4 text-center text-4xl leading-tight font-bold tracking-tight sm:text-5xl lg:text-left lg:text-6xl xl:text-7xl">
           Our Helping To
           <br />
           The World
         </h1>
-        <p className="w-3/4 flex-none text-center font-light">
+        <p className="mb-6 w-3/4 flex-none text-center text-lg font-light">
           {contactInfo.taglineText}
         </p>
-        <div className="flex w-3/4 flex-col items-center justify-center md:flex-row">
-          <button className="btn-primary px-6 py-2">
-            <Link href="/donate" className="text-white no-underline">
-              Donate
-            </Link>
-          </button>
+        <div className="flex w-3/4 flex-col items-center justify-center gap-2 md:flex-row md:gap-6">
+          <Link href="/donate" className="btn-primary px-8">
+            Donate
+          </Link>
           <a
-            className="text-secondary px-4 py-4 font-light md:py-0"
+            className="text-secondary py-2 font-light underline-offset-4 hover:underline"
             href={`tel:${contactInfo.phoneNumber}`}
           >
             <i className="bi bi-telephone text-secondary pe-1" />
