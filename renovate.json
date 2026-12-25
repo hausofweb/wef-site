@@ -1,6 +1,5 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": ["github>hausofweb/renovate-config"],
-  "baseBranchPatterns": ["main"],
-  "schedule": ["every weekday"]
+  "baseBranchPatterns": ["main"]
 }
