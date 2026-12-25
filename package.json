@@ -33,9 +33,7 @@
     "ultracite": "^8.1.0"
   },
   "lint-staged": {
-    "*.{js,jsx,ts,tsx,json,jsonc,css,scss}": [
-      "ultracite fix"
-    ]
+    "*": "ultracite fix --no-error-on-unmatched-pattern"
   },
   "commitlint": {
     "extends": [
