@@ -208,7 +208,7 @@ importers:
         version: 1.98.0
       release-please:
         specifier: ^17.11.2
-        version: 17.13.0(supports-color@8.1.1)
+        version: 17.13.1(supports-color@8.1.1)
       turbo:
         specifier: ^2.11.10
         version: 2.11.17
@@ -6337,8 +6337,8 @@ packages:
     resolution: {integrity: sha512-EWV80YgFaVgFrjGCAsV7oybp4GOxbls5RzBg8OB0nKEVXsBJR1JlV8Di1JhCROg3MzTfe1RI8yitIm1eOs68iA==}
     hasBin: true
 
-  release-please@17.13.0:
-    resolution: {integrity: sha512-BNTgilAUIeajHTwNSekW5gyw0G1ECjevrl2HcDsvASwg6wqV6e5JLAVKgcwHYhsxr8PaEyny3v/3bvKoubPVdg==}
+  release-please@17.13.1:
+    resolution: {integrity: sha512-D3vsibUdYFpEQb5ya931YTRcVkNURtnB684lr1bjPh2wAXqfDvWY19UDUYZZmfZ29MtjLwBt+gNXh6WjOV+WYQ==}
     engines: {node: '>=22.0.0'}
     hasBin: true
 
@@ -13532,7 +13532,7 @@ snapshots:
     dependencies:
       jsesc: 3.1.0
 
-  release-please@17.13.0(supports-color@8.1.1):
+  release-please@17.13.1(supports-color@8.1.1):
     dependencies:
       '@conventional-commits/parser': 0.4.1
       '@google-automations/git-file-utils': 3.2.1
