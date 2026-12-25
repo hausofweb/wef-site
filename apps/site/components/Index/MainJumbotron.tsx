@@ -1,8 +1,6 @@
 import Image from "next/legacy/image";
 import Link from "next/link";
 
-import styles from "/styles/components/jumbotron.module.scss";
-
 interface Props {
   contactInfo;
 }
@@ -17,8 +15,8 @@ const MainJumbotron: React.FC<Props> = ({ contactInfo }) => {
   }
 
   return (
-    <div className="container-fluid position-relative col-lg-12 col-10 my-3 rounded pb-3 shadow">
-      <div className="d-none d-lg-block">
+    <div className="shadow-bs relative mx-auto my-4 w-10/12 flex-none rounded-md px-3 pb-4 lg:w-full">
+      <div className="hidden lg:block">
         <Image
           src="/h1_hero.png"
           alt="Boy smiling with notebook"
@@ -26,27 +24,23 @@ const MainJumbotron: React.FC<Props> = ({ contactInfo }) => {
           height={844}
         />
       </div>
-      <div
-        className={`${styles.heroImg} d-flex flex-column d-lg-block align-items-center`}
-      >
-        <h1
-          className={`align-lg-left display-2 text-secondary fw-bolder ${styles.headerText}`}
-        >
+      <div className="flex flex-col items-center lg:absolute lg:top-1/2 lg:left-[35%] lg:block lg:-translate-x-1/2 lg:-translate-y-1/2">
+        <h1 className="display-2 text-secondary text-center font-semibold lg:text-left">
           Our Helping To
           <br />
           The World
         </h1>
-        <p className="col-lg-8 col-sm-6 fw-lighter w-75 text-center">
+        <p className="w-3/4 flex-none text-center font-light">
           {contactInfo.taglineText}
         </p>
-        <div className="d-flex align-items-center justify-content-center flex-column flex-md-row w-75">
-          <button className="btn btn-primary px-4 py-2">
-            <Link href="/donate" className="text-decoration-none text-white">
+        <div className="flex w-3/4 flex-col items-center justify-center md:flex-row">
+          <button className="btn-primary px-6 py-2">
+            <Link href="/donate" className="text-white no-underline">
               Donate
             </Link>
           </button>
           <a
-            className="text-secondary fw-lighter py-md-0 px-3 py-3"
+            className="text-secondary px-4 py-4 font-light md:py-0"
             href={`tel:${contactInfo.phoneNumber}`}
           >
             <i className="bi bi-telephone text-secondary pe-1" />

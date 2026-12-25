@@ -2,8 +2,6 @@ import { useRouter } from "next/dist/client/router";
 import { useState } from "react";
 import { PaystackButton } from "react-paystack";
 
-import styles from "../../styles/components/DonateBlock.module.scss";
-
 const DonateBlock: React.FunctionComponent = () => {
   const router = useRouter();
 
@@ -40,18 +38,21 @@ const DonateBlock: React.FunctionComponent = () => {
   const [currency, setCurrency] = useState("USD");
 
   return (
-    <div className="card border-0" style={{ width: "24rem" }}>
-      <h1 className="card-title display-4 text-secondary text-center">
+    <div
+      className="text-body relative flex min-w-0 flex-col rounded-md border-0 bg-white bg-clip-border break-words"
+      style={{ width: "24rem" }}
+    >
+      <h1 className="display-4 text-secondary mb-2 text-center font-light">
         Donate today!
       </h1>
       <form
-        className="card-body"
+        className="flex-auto p-4"
         onSubmit={(e) => {
           e.preventDefault();
         }}
       >
-        <div className="mb-3">
-          <label htmlFor="email-input" className="form-label">
+        <div className="mb-4">
+          <label htmlFor="email-input" className="mb-2">
             Email:
           </label>
           <div className="input-group">
@@ -64,16 +65,18 @@ const DonateBlock: React.FunctionComponent = () => {
               placeholder="janedoe@acme.com"
               onChange={(e) => setEmail(e.target.value)}
             />
-            <div className="invalid-feedback">Please enter a valid email</div>
+            <div className="mt-1 hidden w-full text-[0.875em] text-[#dc3545]">
+              Please enter a valid email
+            </div>
           </div>
         </div>
-        <div className="mb-3">
-          <label htmlFor="amount" className="form-label">
+        <div className="mb-4">
+          <label htmlFor="amount" className="mb-2">
             Amount:
           </label>
-          <div className="input-group has-validation">
+          <div className="input-group">
             <span
-              className="input-group-text text-primary border-primary border-end-0"
+              className="border-primary text-primary flex items-center rounded-md border border-r-0 bg-white px-3 py-1.5 text-center whitespace-nowrap"
               id="donate-amount"
             >
               {currency}
@@ -92,8 +95,8 @@ const DonateBlock: React.FunctionComponent = () => {
             />
           </div>
         </div>
-        <div className="mb-3">
-          <label htmlFor="currency" className="form-label">
+        <div className="mb-4">
+          <label htmlFor="currency" className="mb-2">
             Currency:
           </label>
           <select
@@ -121,7 +124,7 @@ const DonateBlock: React.FunctionComponent = () => {
           onClose={() => {
             console.log("Closed payment window");
           }}
-          className="btn btn-primary w-50 text-white"
+          className="btn-primary w-1/2 text-white"
         />
       </form>
     </div>

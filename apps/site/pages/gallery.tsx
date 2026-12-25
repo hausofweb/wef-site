@@ -13,7 +13,7 @@ interface Props {
 }
 
 const Gallery: NextPage<Props> = ({ contactInfo, gallery }) => (
-  <div className="vh-100 d-flex flex-column">
+  <div className="flex h-screen flex-col">
     <Head>
       <title>Gallery- World Eye Foundation</title>
       <meta name="description" content="Gallery - World Eye Foundation" />
@@ -22,14 +22,14 @@ const Gallery: NextPage<Props> = ({ contactInfo, gallery }) => (
 
     <NavBar contactInfo={contactInfo} active="/gallery" />
 
-    <div className="display-4 py-3 text-center">Gallery</div>
+    <div className="display-4 py-4 text-center font-light">Gallery</div>
 
-    <div className="container">
-      <div className="row">
+    <div className="page-container w-full">
+      <div className="-mx-3 flex flex-wrap">
         {gallery.map((image) => (
           <div
             key={image.id}
-            className="col-md-6 col-lg-4"
+            className="max-w-full shrink-0 px-3"
             style={{ width: "20em" }}
           >
             <Image

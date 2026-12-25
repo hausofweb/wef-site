@@ -7,17 +7,15 @@ import NavBar from "../components/NavBar";
 import { getContactInfo } from "../lib/sanity";
 import type { ContactInfo } from "../types";
 
-import styles from "../styles/Home.module.scss";
-
 interface Props {
   contactInfo: ContactInfo;
 }
 
 export default function Home({ contactInfo }: Props) {
   return (
-    <div className={styles.container}>
+    <div>
       <Header title="World Eye Foundation" description="World Eye Foundation" />
-      <div className="vh-100 d-flex flex-column">
+      <div className="flex h-screen flex-col">
         <NavBar active="/" contactInfo={contactInfo} />
 
         <MainJumbotron contactInfo={contactInfo} />

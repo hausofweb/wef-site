@@ -12,7 +12,7 @@ interface Props {
 }
 
 const FormSubmitted: NextPage<Props> = ({ contactInfo }) => (
-  <div className="vh-100 d-flex flex-column">
+  <div className="flex h-screen flex-col">
     <Head>
       <title>Form Submitted - World Eye Foundation</title>
       <meta
@@ -22,14 +22,14 @@ const FormSubmitted: NextPage<Props> = ({ contactInfo }) => (
       <link rel="icon" href="/wef_icon.png" />
     </Head>
     <NavBar contactInfo={contactInfo} active="/form-submitted" />
-    <div className="container py-5 text-center">
+    <div className="page-container w-full py-12 text-center">
       <h1>We will be in touch!</h1>
       <h3>
         We have received your submission, and will get back to you in due time.
       </h3>
       <Link href="/">
         <a>
-          <h3 className="py-5">Home</h3>
+          <h3 className="py-12">Home</h3>
         </a>
       </Link>
     </div>

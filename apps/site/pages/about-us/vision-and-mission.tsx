@@ -15,7 +15,7 @@ interface Props {
 }
 
 const visionAndMission: NextPage<Props> = ({ article, contactInfo }) => (
-  <div className="vh-100 d-flex flex-column">
+  <div className="flex h-screen flex-col">
     <Head>
       <title>Vision & Mission - World Eye Foundation</title>
       <meta
@@ -25,8 +25,8 @@ const visionAndMission: NextPage<Props> = ({ article, contactInfo }) => (
       <link rel="icon" href="/wef_icon.png" />
     </Head>
     <NavBar active="/about-us/vision-and-mission" contactInfo={contactInfo} />
-    <div className="container">
-      <h1 className="py-3 text-center">{article.title}</h1>
+    <div className="page-container w-full">
+      <h1 className="py-4 text-center">{article.title}</h1>
       <PortableText
         components={portableTextComponents}
         value={article.content}
