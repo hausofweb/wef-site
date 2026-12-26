@@ -1,6 +1,8 @@
 import Image from "next/legacy/image";
 import Link from "next/link";
 
+import { Button } from "@/components/ui/button";
+
 interface Props {
   contactInfo;
 }
@@ -34,9 +36,9 @@ const MainJumbotron: React.FC<Props> = ({ contactInfo }) => {
           {contactInfo.taglineText}
         </p>
         <div className="flex w-3/4 flex-col items-center justify-center gap-2 md:flex-row md:gap-6">
-          <Link href="/donate" className="btn-primary px-8">
-            Donate
-          </Link>
+          <Button asChild className="px-8">
+            <Link href="/donate">Donate</Link>
+          </Button>
           <a
             className="text-secondary py-2 font-light underline-offset-4 hover:underline"
             href={`tel:${contactInfo.phoneNumber}`}

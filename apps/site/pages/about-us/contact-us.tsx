@@ -4,6 +4,10 @@ import Head from "next/head";
 import router from "next/router";
 import { useState } from "react";
 
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+
 import Footer from "../../components/Footer";
 import NavBar from "../../components/NavBar";
 import { getContactInfo } from "../../lib/sanity";
@@ -84,9 +88,8 @@ const ContactUs: NextPage<Props> = ({ contactInfo }) => {
           <label htmlFor="name" className="mb-2 block font-medium">
             Name
           </label>
-          <input
+          <Input
             type="text"
-            className="input"
             id="name"
             name="Name"
             value={name}
@@ -98,9 +101,8 @@ const ContactUs: NextPage<Props> = ({ contactInfo }) => {
           <label htmlFor="email" className="mb-2 block font-medium">
             Email
           </label>
-          <input
+          <Input
             type="email"
-            className="input"
             id="email"
             aria-describedby="emailHelp"
             name="Email"
@@ -116,8 +118,7 @@ const ContactUs: NextPage<Props> = ({ contactInfo }) => {
           <label htmlFor="message" className="mb-2 block font-medium">
             Message
           </label>
-          <textarea
-            className="input"
+          <Textarea
             rows={3}
             id="message"
             name="Message"
@@ -126,9 +127,9 @@ const ContactUs: NextPage<Props> = ({ contactInfo }) => {
             onChange={onChangeHandler}
           />
         </div>
-        <button type="submit" className="btn-primary" disabled={disabled}>
+        <Button type="submit" disabled={disabled}>
           Submit
-        </button>
+        </Button>
         <h3
           className="sr-only py-2 text-center text-lg font-semibold text-red-700 italic"
           id="errorMsg"

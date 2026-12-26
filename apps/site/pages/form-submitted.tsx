@@ -2,6 +2,8 @@ import type { GetStaticProps, NextPage } from "next";
 import Head from "next/head";
 import Link from "next/link";
 
+import { Button } from "@/components/ui/button";
+
 import Footer from "../components/Footer";
 import NavBar from "../components/NavBar";
 import { getContactInfo } from "../lib/sanity";
@@ -29,9 +31,9 @@ const FormSubmitted: NextPage<Props> = ({ contactInfo }) => (
       <h3 className="text-ink/75 mb-10 text-xl">
         We have received your submission, and will get back to you in due time.
       </h3>
-      <Link href="/" className="btn-primary px-8">
-        Home
-      </Link>
+      <Button asChild className="px-8">
+        <Link href="/">Home</Link>
+      </Button>
     </div>
     <Footer contactInfo={contactInfo} active="/form-submitted" />
   </div>
