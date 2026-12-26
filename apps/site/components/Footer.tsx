@@ -2,6 +2,9 @@ import axios from "axios";
 import Link from "next/link";
 import { useState } from "react";
 
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+
 import type { ContactInfo } from "../types";
 
 const footerLink = "transition-colors hover:text-primary hover:underline";
@@ -166,9 +169,9 @@ const Footer: React.FunctionComponent<Props> = ({ active, contactInfo }) => {
           </div>
           <form>
             <div className="flex">
-              <input
+              <Input
                 type="email"
-                className="input min-w-0 flex-1 rounded-r-none"
+                className="min-w-0 flex-1 rounded-r-none"
                 name="emailAddress"
                 id="emailInput"
                 placeholder="Email address"
@@ -176,15 +179,15 @@ const Footer: React.FunctionComponent<Props> = ({ active, contactInfo }) => {
                 required
                 onChange={onChangeHandler}
               />
-              <button
-                className="btn-primary rounded-l-none px-4"
+              <Button
+                className="rounded-l-none px-4"
                 type="submit"
                 aria-label="Subscribe"
                 onClick={onClickHandler}
                 disabled={disabled}
               >
                 <i className="bi bi-envelope" />
-              </button>
+              </Button>
             </div>
           </form>
         </div>

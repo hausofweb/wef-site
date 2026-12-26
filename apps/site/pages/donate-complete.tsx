@@ -3,6 +3,9 @@ import type { GetStaticProps, NextPage } from "next";
 import Head from "next/head";
 import { useState } from "react";
 
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+
 import Footer from "../components/Footer";
 import NavBar from "../components/NavBar";
 import { getContactInfo } from "../lib/sanity";
@@ -113,9 +116,9 @@ const DonateComplete: NextPage<Props> = ({ contactInfo }) => {
             Enter a different email or unsubscribe and resubscribe.
           </div>
           <div className="flex">
-            <input
+            <Input
               type="email"
-              className="input min-w-0 flex-1 rounded-r-none"
+              className="min-w-0 flex-1 rounded-r-none"
               name="emailAddress"
               id="emailInput"
               placeholder="Email address"
@@ -123,15 +126,15 @@ const DonateComplete: NextPage<Props> = ({ contactInfo }) => {
               required
               onChange={onChangeHandler}
             />
-            <button
-              className="btn-primary rounded-l-none px-4"
+            <Button
+              className="rounded-l-none px-4"
               type="submit"
               aria-label="Subscribe"
               onClick={onClickHandler}
               disabled={disabled}
             >
               <i className="bi bi-envelope" />
-            </button>
+            </Button>
           </div>
         </form>
       </div>

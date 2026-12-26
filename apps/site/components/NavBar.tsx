@@ -1,5 +1,12 @@
 import Link from "next/link";
-import { useState } from "react";
+
+import { Button } from "@/components/ui/button";
+import { Collapsible, CollapsibleTrigger } from "@/components/ui/collapsible";
+import {
+  NavigationMenu,
+  NavigationMenuItem,
+  NavigationMenuList,
+} from "@/components/ui/navigation-menu";
 
 import type { ContactInfo } from "../types";
 import NavDropdown from "./NavDropdown";
@@ -13,8 +20,6 @@ interface Props {
 }
 
 const NavBar: React.FunctionComponent<Props> = ({ active, contactInfo }) => {
-  const [menuOpen, setMenuOpen] = useState(false);
-
   const pages = [
     {
       link: "/",
@@ -122,58 +127,52 @@ const NavBar: React.FunctionComponent<Props> = ({ active, contactInfo }) => {
 
       {/* MAIN NAVBAR */}
 
-      <nav className="sticky top-0 z-20 flex flex-wrap items-center justify-between py-3 shadow-md lg:flex-nowrap lg:justify-start">
-        <div className="mx-auto flex w-full flex-wrap items-center justify-between px-4 lg:flex-nowrap">
+      <div className="sticky top-0 z-20 flex flex-wrap items-center justify-between py-3 shadow-md lg:flex-nowrap lg:justify-start">
+        <Collapsible className="group/collapsible mx-auto flex w-full flex-wrap items-center justify-between px-4 lg:flex-nowrap">
           <Link
             className="mr-4 py-1 text-2xl font-bold tracking-tight whitespace-nowrap text-black lg:text-3xl"
             href="/"
           >
             World Eye Foundation
           </Link>
-          <button
+          <CollapsibleTrigger
             className="text-secondary focus-visible:ring-primary/30 rounded-md px-2 py-1 transition-shadow focus-visible:ring-4 focus-visible:outline-none lg:hidden"
-            type="button"
             aria-controls="navbarNavAltMarkup"
-            aria-expanded={menuOpen}
             aria-label="Toggle navigation"
-            onClick={() => setMenuOpen(!menuOpen)}
           >
             <div className="flex flex-col">
               <span className={togglerLine} />
               <span className={togglerLine} />
               <span className={togglerLine} />
             </div>
-          </button>
+          </CollapsibleTrigger>
+          {/* Not CollapsibleContent: it unmounts the links while closed, and desktop always shows them. */}
           <div
-            className={`${menuOpen ? "block" : "hidden"} text-secondary grow basis-full items-center justify-end lg:flex lg:basis-auto`}
+            className="text-secondary hidden grow basis-full items-center justify-end max-lg:group-data-open/collapsible:block lg:flex lg:basis-auto"
             id="navbarNavAltMarkup"
           >
-            {/* Navbar links */}
+            <NavigationMenu className="max-w-none flex-none justify-start">
+              <NavigationMenuList className="flex-col items-stretch lg:flex-row lg:items-center">
+                {pages.map((e, i) => {
+                  if (e.sublinks) {
+                    return <NavDropdown key={i} links={e} active={active} />;
+                  }
 
-            {pages.map((e, i) => {
-              if (e.sublinks) {
-                return <NavDropdown key={i} links={e} active={active} />;
-              }
+                  return (
+                    <NavigationMenuItem key={i}>
+                      <NavLink title={e.name} route={e.link} active={active} />
+                    </NavigationMenuItem>
+                  );
+                })}
+              </NavigationMenuList>
+            </NavigationMenu>
 
-              return (
-                <NavLink
-                  key={i}
-                  title={e.name}
-                  route={e.link}
-                  active={active}
-                />
-              );
-            })}
-
-            <Link
-              href="/donate"
-              className="btn-primary mx-4 my-2 lg:my-0 lg:mr-0 lg:ml-4"
-            >
-              Donate
-            </Link>
+            <Button asChild className="mx-4 my-2 lg:my-0 lg:mr-0 lg:ml-4">
+              <Link href="/donate">Donate</Link>
+            </Button>
           </div>
-        </div>
-      </nav>
+        </Collapsible>
+      </div>
     </div>
   );
 };
