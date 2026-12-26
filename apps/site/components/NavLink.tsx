@@ -1,35 +1,17 @@
 import Link from "next/link";
 
+import { NavigationMenuLink } from "@/components/ui/navigation-menu";
+
 interface Props {
   active: string;
   title: string;
   route: string;
-  classes?: string;
 }
 
-const NavLink: React.FunctionComponent<Props> = ({
-  title,
-  route,
-  active,
-  classes,
-}) => {
-  if (active === route) {
-    return (
-      <Link
-        aria-current="page"
-        href={route}
-        className={`nav-link active ${classes}`}
-      >
-        {title}
-      </Link>
-    );
-  }
-
-  return (
-    <Link href={route} className={`nav-link ${classes}`}>
-      {title}
-    </Link>
-  );
-};
+const NavLink: React.FunctionComponent<Props> = ({ title, route, active }) => (
+  <NavigationMenuLink asChild active={active === route}>
+    <Link href={route}>{title}</Link>
+  </NavigationMenuLink>
+);
 
 export default NavLink;

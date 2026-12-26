@@ -34,3 +34,6 @@ pnpm-debug.log*
 
 # sanity dataset exports
 *.tar.gz
+
+# claude code
+.claude/worktrees/

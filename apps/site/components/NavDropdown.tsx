@@ -1,3 +1,9 @@
+import {
+  NavigationMenuContent,
+  NavigationMenuItem,
+  NavigationMenuTrigger,
+} from "@/components/ui/navigation-menu";
+
 import type { Page } from "../types";
 import NavLink from "./NavLink";
 
@@ -6,34 +12,31 @@ interface Props {
   links: Page;
 }
 
+// Open on click only, as before: Radix opens on hover by default.
+const preventHover = (event: React.PointerEvent) => event.preventDefault();
+
 const NavDropdown: React.FC<Props> = ({ links, active }) => (
-  <div className="nav-item dropdown">
-    <a
-      className="nav-link dropdown-toggle"
-      href="#"
-      id="navbarDropdown"
-      role="button"
-      data-bs-toggle="dropdown"
-      aria-expanded="false"
+  <NavigationMenuItem>
+    <NavigationMenuTrigger
+      onPointerMove={preventHover}
+      onPointerLeave={preventHover}
     >
       {links.name}
-    </a>
-    <ul
-      className="dropdown-menu bg-light text-decoration-none border-0"
-      aria-labelledby="navbarDropdown"
-    >
-      {links.sublinks?.map((sublink, index) => (
-        <li key={index}>
-          <NavLink
-            title={sublink.name || ""}
-            route={sublink.link || ""}
-            active={active}
-            classes="ps-2"
-          />
-        </li>
-      ))}
-    </ul>
-  </div>
+    </NavigationMenuTrigger>
+    <NavigationMenuContent onPointerLeave={preventHover}>
+      <ul>
+        {links.sublinks?.map((sublink, index) => (
+          <li key={index}>
+            <NavLink
+              title={sublink.name || ""}
+              route={sublink.link || ""}
+              active={active}
+            />
+          </li>
+        ))}
+      </ul>
+    </NavigationMenuContent>
+  </NavigationMenuItem>
 );
 
 export default NavDropdown;

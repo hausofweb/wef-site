@@ -3,6 +3,9 @@ import type { GetStaticProps, NextPage } from "next";
 import Head from "next/head";
 import { useState } from "react";
 
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+
 import Footer from "../components/Footer";
 import NavBar from "../components/NavBar";
 import { getContactInfo } from "../lib/sanity";
@@ -34,7 +37,7 @@ const DonateComplete: NextPage<Props> = ({ contactInfo }) => {
                 setEmail("");
                 document
                   .querySelector("#emailErrorText")
-                  ?.classList.remove("d-none");
+                  ?.classList.remove("hidden");
                 setDisabled(false);
                 break;
               }
@@ -43,7 +46,7 @@ const DonateComplete: NextPage<Props> = ({ contactInfo }) => {
                 setEmail("");
                 document
                   .querySelector("#confirmationText")
-                  ?.classList.remove("d-none");
+                  ?.classList.remove("hidden");
                 setDisabled(false);
                 break;
               }
@@ -59,7 +62,7 @@ const DonateComplete: NextPage<Props> = ({ contactInfo }) => {
       // Clear input field
       setEmail("");
       // Display error message and contactInform to try again
-      document.querySelector("#serverErrorText")?.classList.remove("d-none");
+      document.querySelector("#serverErrorText")?.classList.remove("hidden");
       setDisabled(false);
     }
   };
@@ -71,7 +74,7 @@ const DonateComplete: NextPage<Props> = ({ contactInfo }) => {
   };
 
   return (
-    <div className="vh-100 d-flex flex-column">
+    <div className="flex h-screen flex-col">
       <Head>
         <title>Thank you! - World Eye Foundation</title>
         <meta charSet="utf-8" />
@@ -82,38 +85,40 @@ const DonateComplete: NextPage<Props> = ({ contactInfo }) => {
         />
       </Head>
       <NavBar contactInfo={contactInfo} active="" />
-      <div className="d-flex flex-column justify-content-center container h-50 w-50 py-3">
-        <h1 className="text-center">Thank you for your donation!</h1>
-        <p className="pt-3 text-center">
+      <div className="mx-auto flex w-full max-w-xl flex-col justify-center px-4 py-12">
+        <h1 className="text-secondary text-center text-4xl font-bold tracking-tight md:text-5xl">
+          Thank you for your donation!
+        </h1>
+        <p className="pt-4 pb-6 text-center text-lg">
           We are extremely thankful for your support. Sign up below to receive
           updates regarding our progress. Thank you again!
         </p>
         <form>
           <div
-            className="fw-normal text-primary d-none pt-2 text-center"
+            className="text-primary hidden pt-2 text-center font-normal"
             id="confirmationText"
           >
             Sign up complete!
             <br /> Check your email to confirm sign up.
           </div>
           <div
-            className="fw-normal text-warning d-none pt-2 text-center"
+            className="text-warning hidden pt-2 text-center font-normal"
             id="serverErrorText"
           >
             There was an error with the sign up! <br />
             Please refresh the page and try again.
           </div>
           <div
-            className="fw-normal text-warning d-none pt-2 text-center"
+            className="text-warning hidden pt-2 text-center font-normal"
             id="emailErrorText"
           >
             You&apos;re already a member! <br />
             Enter a different email or unsubscribe and resubscribe.
           </div>
-          <div className="input-group">
-            <input
+          <div className="flex">
+            <Input
               type="email"
-              className="form-control col-6"
+              className="min-w-0 flex-1 rounded-r-none"
               name="emailAddress"
               id="emailInput"
               placeholder="Email address"
@@ -121,14 +126,15 @@ const DonateComplete: NextPage<Props> = ({ contactInfo }) => {
               required
               onChange={onChangeHandler}
             />
-            <button
-              className="btn btn-primary"
+            <Button
+              className="rounded-l-none px-4"
               type="submit"
+              aria-label="Subscribe"
               onClick={onClickHandler}
               disabled={disabled}
             >
               <i className="bi bi-envelope" />
-            </button>
+            </Button>
           </div>
         </form>
       </div>

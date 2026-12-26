@@ -1,0 +1,88 @@
+@import url("https://use.typekit.net/tna1apk.css");
+@import "bootstrap-icons/font/bootstrap-icons.css";
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+@custom-variant data-open (&:where([data-state="open"]));
+@custom-variant data-closed (&:where([data-state="closed"]));
+@custom-variant data-active (&:where([data-active]:not([data-active="false"])));
+
+/* Neutrals reuse Tailwind's gray-200/300/500 and red-600, as used before shadcn. */
+:root {
+  --background: #fff;
+  --foreground: #212529;
+  --card: #fff;
+  --card-foreground: #212529;
+  --popover: #fff;
+  --popover-foreground: #212529;
+  --primary: #09cc7f;
+  --primary-foreground: #010a1f;
+  --secondary: #072366;
+  --secondary-foreground: #f8f9fa;
+  --muted: #f8f9fa;
+  --muted-foreground: oklch(55.1% 0.027 264.364);
+  --accent: #f8f9fa;
+  --accent-foreground: #072366;
+  --destructive: oklch(57.7% 0.245 27.325);
+  --border: oklch(92.8% 0.006 264.531);
+  --input: oklch(87.2% 0.01 258.338);
+  --ring: #09cc7f;
+  --radius: 0.5rem;
+}
+
+@theme {
+  --font-sans:
+    "Muli", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji",
+    "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+
+  --color-primary-hover: #07a366;
+  --color-dark: #010a1f;
+  --color-light: #f8f9fa;
+  --color-ink: #212529;
+  --color-warning: #ffc107;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) * 0.5);
+  --radius-md: calc(var(--radius) * 0.75);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.5);
+  --radius-2xl: calc(var(--radius) * 2);
+  --radius-3xl: calc(var(--radius) * 3);
+  --radius-4xl: calc(var(--radius) * 4);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+
+  /* Tailwind v4 gives buttons the default cursor. */
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}

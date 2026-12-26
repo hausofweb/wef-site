@@ -13,7 +13,7 @@ interface Props {
 }
 
 const Screenings: NextPage<Props> = ({ contactInfo, screenings }) => (
-  <div className="vh-100 d-flex flex-column">
+  <div className="flex h-screen flex-col">
     <Head>
       <title>Change Title - World Eye Foundation</title>
       <meta
@@ -26,8 +26,10 @@ const Screenings: NextPage<Props> = ({ contactInfo, screenings }) => (
     {/* Change active link prop */}
     <NavBar contactInfo={contactInfo} active="/our-work/screenings" />
 
-    <div className="display-2 py-3 text-center">Screenings</div>
-    <div className="container">
+    <h1 className="text-secondary pt-10 pb-6 text-center text-4xl font-bold tracking-tight md:text-5xl">
+      Screenings
+    </h1>
+    <div className="mx-auto w-full max-w-6xl px-4 pb-12">
       {screenings.map((screening) => (
         <ScreeningCard screening={screening} key={screening.id} />
       ))}

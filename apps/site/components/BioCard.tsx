@@ -1,5 +1,7 @@
 import Image from "next/legacy/image";
 
+import { Card, CardContent } from "@/components/ui/card";
+
 import type { Profile } from "../types";
 
 interface Props {
@@ -9,18 +11,15 @@ interface Props {
 const BioCard: React.FunctionComponent<Props> = ({ Profile }) => {
   if (!Profile) {
     return (
-      <div className="display-3">
+      <div className="text-3xl font-light">
         The card was not rendered properly. Missing profile
       </div>
     );
   }
 
   return (
-    <div
-      className="d-flex flex-column align-items-center container py-3"
-      style={{ width: "24rem" }}
-    >
-      <div className="card align-items-center pt-3">
+    <div className="flex w-full max-w-sm flex-col items-center px-3 py-4">
+      <Card className="min-w-0 items-center gap-0 pt-6 pb-0 break-words shadow-sm">
         <div>
           <Image
             src={Profile.profilePicture.url}
@@ -28,17 +27,17 @@ const BioCard: React.FunctionComponent<Props> = ({ Profile }) => {
             height={200}
             width={200}
             loading="lazy"
-            className="card-img-top rounded-circle"
+            className="w-full rounded-full"
           />
         </div>
-        <div className="card-body">
-          <h4 className="card-title">{Profile.name}</h4>
-          <p className="card-subtitle text-muted mb-2">{Profile.position}</p>
+        <CardContent className="flex-auto p-6">
+          <h4 className="text-secondary text-xl font-bold">{Profile.name}</h4>
+          <p className="text-ink/60 mb-3 text-sm">{Profile.position}</p>
           <div className="text-center">
-            <div className="card-text">{Profile.smallProfileBlurb}</div>
+            <div>{Profile.smallProfileBlurb}</div>
           </div>
-        </div>
-      </div>
+        </CardContent>
+      </Card>
     </div>
   );
 };

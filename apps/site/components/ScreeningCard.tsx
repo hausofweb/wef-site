@@ -7,16 +7,22 @@ interface Props {
 }
 
 const ScreeningCard = ({ screening }: Props) => (
-  <div className="p-3">
-    <h2>{screening.location}</h2>
-    <div className="row row-cols-auto">
+  <div className="py-6">
+    <h2 className="text-secondary mb-4 text-2xl font-bold">
+      {screening.location}
+    </h2>
+    <div className="gap-4 sm:columns-2 lg:columns-3">
       {screening.photosFromScreening.map((image) => (
-        <div key={image.id} className="col" style={{ width: "20em" }}>
+        <div
+          key={image.id}
+          className="mb-4 break-inside-avoid overflow-hidden rounded-lg"
+        >
           <Image
             src={image.url}
             width={image.width}
             height={image.height}
             alt={image.id}
+            layout="responsive"
             loading="lazy"
           />
         </div>

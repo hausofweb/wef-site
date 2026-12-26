@@ -8,8 +8,6 @@ import NavBar from "../components/NavBar";
 import { getContactInfo } from "../lib/sanity";
 import type { ContactInfo } from "../types";
 
-import styles from "../styles/Donate.module.scss";
-
 // react-paystack reads `window` at import time, so it can't be server-rendered.
 const DonateBlock = dynamic(() => import("../components/DonateBlock"), {
   ssr: false,
@@ -31,9 +29,9 @@ const Donate: NextPage<Props> = ({ contactInfo }) => (
       />
     </Head>
     <Script src="https://js.paystack.co/v1/inline.js" />
-    <div className="vh-100 d-flex flex-column">
+    <div className="flex h-screen flex-col">
       <NavBar active="/donate" contactInfo={contactInfo} />
-      <div className="align-self-center d-flex flex-column justify-content-center h-75">
+      <div className="flex grow items-center justify-center px-4 py-12">
         <DonateBlock />
       </div>
       <Footer active="donate" contactInfo={contactInfo} />

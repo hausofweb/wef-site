@@ -17,15 +17,17 @@ const ourTeam: NextPage<Props> = ({ profiles, contactInfo }) => {
 
   if (!profiles) {
     return (
-      <div className="vh-100 d-flex flex-column">
+      <div className="flex h-screen flex-col">
         <Head>
           <title>Our Team - World Eye Foundation</title>
           <meta name="description" content="Our Team - World Eye Foundation" />
           <link rel="icon" href="/wef_icon.png" />
         </Head>
         <NavBar active="/about-us/our-team" contactInfo={contactInfo} />
-        <h1 className="pt-3 text-center">Our Team</h1>
-        <div className="display-3 pt-5 text-center">
+        <h1 className="text-secondary pt-10 pb-6 text-center text-4xl font-bold tracking-tight md:text-5xl">
+          Our Team
+        </h1>
+        <div className="px-4 pt-6 text-center text-2xl font-light md:text-3xl">
           Unfortunately, this page is currently getting updated. Please check
           back soon.
         </div>
@@ -36,7 +38,7 @@ const ourTeam: NextPage<Props> = ({ profiles, contactInfo }) => {
   }
 
   return (
-    <div className="vh-100 d-flex flex-column">
+    <div className="flex h-screen flex-col">
       <Head>
         <title>Our Team - World Eye Foundation</title>
         <meta name="description" content="Our Team - World Eye Foundation" />
@@ -45,10 +47,12 @@ const ourTeam: NextPage<Props> = ({ profiles, contactInfo }) => {
 
       <NavBar active="/about-us/our-team" contactInfo={contactInfo} />
 
-      <div className="d-flex flex-column align-items-center py-3">
-        <h1 className="pt-3 text-center">Our Team</h1>
+      <div className="flex flex-col items-center pb-12">
+        <h1 className="text-secondary pt-10 pb-6 text-center text-4xl font-bold tracking-tight md:text-5xl">
+          Our Team
+        </h1>
 
-        <div className="d-flex justify-content-evenly w-75 flex-wrap">
+        <div className="flex w-full max-w-5xl flex-wrap justify-evenly px-4">
           {profiles.map((e, i) => (
             <BioCard Profile={e} key={i} />
           ))}

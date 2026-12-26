@@ -14,16 +14,18 @@ interface Props {
 }
 
 const history: NextPage<Props> = ({ article, contactInfo }) => (
-  <div className="vh-100 d-flex flex-column">
+  <div className="flex h-screen flex-col">
     <Head>
       <meta name="description" content="History - World Eye Foundation" />
       <link rel="icon" href="/wef_icon.png" />
       <title>History - World Eye Foundation</title>
     </Head>
     <NavBar active="/about-us/history" contactInfo={contactInfo} />
-    <div className="container">
-      <h1 className="pt-3 text-center">{article.title}</h1>
-      <p className="text-muted text-end">
+    <div className="mx-auto w-full max-w-4xl px-4 pb-12">
+      <h1 className="text-secondary pt-10 pb-2 text-center text-4xl font-bold tracking-tight md:text-5xl">
+        {article.title}
+      </h1>
+      <p className="text-ink/60 mb-8 text-center text-sm">
         Last updated: {new Date(article.updatedAt).toLocaleDateString()}
       </p>
       <PortableText

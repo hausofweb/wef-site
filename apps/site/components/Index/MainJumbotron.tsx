@@ -1,7 +1,7 @@
 import Image from "next/legacy/image";
 import Link from "next/link";
 
-import styles from "/styles/components/jumbotron.module.scss";
+import { Button } from "@/components/ui/button";
 
 interface Props {
   contactInfo;
@@ -17,8 +17,8 @@ const MainJumbotron: React.FC<Props> = ({ contactInfo }) => {
   }
 
   return (
-    <div className="container-fluid position-relative col-lg-12 col-10 my-3 rounded pb-3 shadow">
-      <div className="d-none d-lg-block">
+    <div className="relative mx-auto my-6 w-11/12 flex-none rounded-xl px-4 py-10 shadow-lg lg:my-4 lg:w-full lg:py-0">
+      <div className="hidden lg:block">
         <Image
           src="/h1_hero.png"
           alt="Boy smiling with notebook"
@@ -26,27 +26,21 @@ const MainJumbotron: React.FC<Props> = ({ contactInfo }) => {
           height={844}
         />
       </div>
-      <div
-        className={`${styles.heroImg} d-flex flex-column d-lg-block align-items-center`}
-      >
-        <h1
-          className={`align-lg-left display-2 text-secondary fw-bolder ${styles.headerText}`}
-        >
+      <div className="flex flex-col items-center lg:absolute lg:top-1/2 lg:left-[35%] lg:block lg:-translate-x-1/2 lg:-translate-y-1/2">
+        <h1 className="text-secondary mb-4 text-center text-4xl leading-tight font-bold tracking-tight sm:text-5xl lg:text-left lg:text-6xl xl:text-7xl">
           Our Helping To
           <br />
           The World
         </h1>
-        <p className="col-lg-8 col-sm-6 fw-lighter w-75 text-center">
+        <p className="mb-6 w-3/4 flex-none text-center text-lg font-light">
           {contactInfo.taglineText}
         </p>
-        <div className="d-flex align-items-center justify-content-center flex-column flex-md-row w-75">
-          <button className="btn btn-primary px-4 py-2">
-            <Link href="/donate" className="text-decoration-none text-white">
-              Donate
-            </Link>
-          </button>
+        <div className="flex w-3/4 flex-col items-center justify-center gap-2 md:flex-row md:gap-6">
+          <Button asChild className="px-8">
+            <Link href="/donate">Donate</Link>
+          </Button>
           <a
-            className="text-secondary fw-lighter py-md-0 px-3 py-3"
+            className="text-secondary py-2 font-light underline-offset-4 hover:underline"
             href={`tel:${contactInfo.phoneNumber}`}
           >
             <i className="bi bi-telephone text-secondary pe-1" />

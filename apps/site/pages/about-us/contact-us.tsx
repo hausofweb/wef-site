@@ -4,6 +4,10 @@ import Head from "next/head";
 import router from "next/router";
 import { useState } from "react";
 
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+
 import Footer from "../../components/Footer";
 import NavBar from "../../components/NavBar";
 import { getContactInfo } from "../../lib/sanity";
@@ -58,35 +62,34 @@ const ContactUs: NextPage<Props> = ({ contactInfo }) => {
         if (res.status === 200) {
           router.push("/form-submitted");
         } else {
-          document
-            .querySelector("#errorMsg")
-            ?.classList.remove("visually-hidden");
+          document.querySelector("#errorMsg")?.classList.remove("sr-only");
           setDisabled(false);
         }
       });
   };
 
   return (
-    <div className="vh-100 d-flex flex-column">
+    <div className="flex h-screen flex-col">
       <Head>
         <title>Partners - World Eye Foundation</title>
         <meta name="description" content="Partners - World Eye Foundation" />
         <link rel="icon" href="/wef_icon.png" />
       </Head>
       <NavBar active="/about-us/contact-us" contactInfo={contactInfo} />
-      <h1 className="pt-3 text-center">Contact Us</h1>
+      <h1 className="text-secondary pt-10 pb-6 text-center text-4xl font-bold tracking-tight md:text-5xl">
+        Contact Us
+      </h1>
       <form
-        className="col-md-8 col-lg-6 col-xl-4 col-10 container pb-3"
+        className="mx-auto w-full max-w-lg flex-none px-4 pb-12"
         id="contactForm"
         onSubmit={onSubmitHandler}
       >
-        <div className="mb-3">
-          <label htmlFor="name" className="form-label">
+        <div className="mb-4">
+          <label htmlFor="name" className="mb-2 block font-medium">
             Name
           </label>
-          <input
+          <Input
             type="text"
-            className="form-control"
             id="name"
             name="Name"
             value={name}
@@ -94,13 +97,12 @@ const ContactUs: NextPage<Props> = ({ contactInfo }) => {
             onChange={onChangeHandler}
           />
         </div>
-        <div className="mb-3">
-          <label htmlFor="email" className="form-label">
+        <div className="mb-4">
+          <label htmlFor="email" className="mb-2 block font-medium">
             Email
           </label>
-          <input
+          <Input
             type="email"
-            className="form-control"
             id="email"
             aria-describedby="emailHelp"
             name="Email"
@@ -108,16 +110,15 @@ const ContactUs: NextPage<Props> = ({ contactInfo }) => {
             required
             onChange={onChangeHandler}
           />
-          <div id="emailHelp" className="form-text">
+          <div id="emailHelp" className="text-ink/70 mt-1 text-sm">
             We&apos;ll never share your email with anyone else.
           </div>
         </div>
-        <div className="mb-3">
-          <label htmlFor="message" className="form-label">
+        <div className="mb-4">
+          <label htmlFor="message" className="mb-2 block font-medium">
             Message
           </label>
-          <textarea
-            className="form-control"
+          <Textarea
             rows={3}
             id="message"
             name="Message"
@@ -126,15 +127,11 @@ const ContactUs: NextPage<Props> = ({ contactInfo }) => {
             onChange={onChangeHandler}
           />
         </div>
-        <button
-          type="submit"
-          className="btn btn-primary text-white"
-          disabled={disabled}
-        >
+        <Button type="submit" disabled={disabled}>
           Submit
-        </button>
+        </Button>
         <h3
-          className="text-warning fst-italic visually-hidden py-2 text-center"
+          className="sr-only py-2 text-center text-lg font-semibold text-red-700 italic"
           id="errorMsg"
         >
           Apologies, there was an error with the submission.
