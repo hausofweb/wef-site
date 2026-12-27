@@ -217,7 +217,7 @@ importers:
         version: 7.1.2
       ultracite:
         specifier: ^8.1.0
-        version: 8.3.2(oxfmt@0.83.0)(oxlint@1.98.0)(prettier@3.9.10)
+        version: 8.4.0(oxfmt@0.83.0)(oxlint@1.98.0)(prettier@3.9.10)
 
   apps/cms:
     dependencies:
@@ -7594,15 +7594,15 @@ packages:
     engines: {node: '>=0.8.0'}
     hasBin: true
 
-  ultracite@8.3.2:
-    resolution: {integrity: sha512-EoCFjhVhsL+ZvfolH+4WaANWv3FKBdcCRsIBhQXdFYJgPXK5/VHrdon1ai0kFO9kqtbB0QB6SpqQUJo59xeZiw==}
+  ultracite@8.4.0:
+    resolution: {integrity: sha512-9fnQPde0UUSH4Q/iwXxpYcQOzG7nfiZMky0DY55WsxqiYO7SdKa/i3k81T1xhQ/zkPUrHEZM1MFaFK2J9cXg1g==}
     engines: {node: ^22.22.2 || >=24.15.0}
     hasBin: true
     peerDependencies:
-      '@biomejs/biome': ^2.6.7
+      '@biomejs/biome': ^2.6.11
       eslint: ^10.9.0
       oxfmt: '>=0.71.0 <1'
-      oxlint: ^1.95.0
+      oxlint: ^1.97.0
       prettier: ^3.5.3
       stylelint: ^18.0.0
     peerDependenciesMeta:
@@ -15887,7 +15887,7 @@ snapshots:
   uglify-js@3.19.3:
     optional: true
 
-  ultracite@8.3.2(oxfmt@0.83.0)(oxlint@1.98.0)(prettier@3.9.10):
+  ultracite@8.4.0(oxfmt@0.83.0)(oxlint@1.98.0)(prettier@3.9.10):
     dependencies:
       '@clack/prompts': 1.8.1
       cli-truncate: 6.1.1
